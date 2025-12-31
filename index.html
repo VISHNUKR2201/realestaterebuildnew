@@ -1,0 +1,2629 @@
+<!doctype html>
+<html lang="en">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modern Real Estate</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    /* Loading Screen Styles - BEAUTIFUL REAL ESTATE THEME */
+    .loading-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      overflow: hidden;
+    }
+
+    .loading-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .loading-content {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    /* Animated City Skyline */
+    .city-skyline {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(to top, rgba(78, 205, 196, 0.1), transparent);
+    }
+
+    .building {
+      position: absolute;
+      bottom: 0;
+      background: linear-gradient(to top, rgba(78, 205, 196, 0.3), rgba(78, 205, 196, 0.1));
+      border-radius: 4px 4px 0 0;
+      animation: buildingGrow 2s ease-out forwards;
+      transform-origin: bottom;
+      transform: scaleY(0);
+    }
+
+    .building:nth-child(1) { left: 5%; width: 40px; height: 120px; animation-delay: 0.2s; }
+    .building:nth-child(2) { left: 12%; width: 60px; height: 160px; animation-delay: 0.4s; }
+    .building:nth-child(3) { left: 20%; width: 35px; height: 100px; animation-delay: 0.6s; }
+    .building:nth-child(4) { left: 28%; width: 50px; height: 140px; animation-delay: 0.8s; }
+    .building:nth-child(5) { left: 38%; width: 45px; height: 110px; animation-delay: 1.0s; }
+    .building:nth-child(6) { left: 48%; width: 70px; height: 180px; animation-delay: 1.2s; }
+    .building:nth-child(7) { left: 60%; width: 40px; height: 130px; animation-delay: 1.4s; }
+    .building:nth-child(8) { left: 68%; width: 55px; height: 150px; animation-delay: 1.6s; }
+    .building:nth-child(9) { left: 78%; width: 38px; height: 105px; animation-delay: 1.8s; }
+    .building:nth-child(10) { left: 88%; width: 48px; height: 125px; animation-delay: 2.0s; }
+
+    @keyframes buildingGrow {
+      0% { transform: scaleY(0); opacity: 0; }
+      100% { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* Building Windows */
+    .building::before {
+      content: '';
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80%;
+      height: 80%;
+      background: 
+        linear-gradient(90deg, transparent 30%, rgba(255, 230, 109, 0.6) 35%, rgba(255, 230, 109, 0.6) 40%, transparent 45%),
+        linear-gradient(90deg, transparent 55%, rgba(255, 230, 109, 0.6) 60%, rgba(255, 230, 109, 0.6) 65%, transparent 70%);
+      background-size: 100% 25px;
+      background-repeat: repeat-y;
+      animation: windowLights 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes windowLights {
+      0% { opacity: 0.3; }
+      100% { opacity: 0.8; }
+    }
+
+    /* Floating Property Icons */
+    .property-icons {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .property-icon {
+      position: absolute;
+      font-size: 2rem;
+      color: rgba(78, 205, 196, 0.4);
+      animation: floatIcon 8s ease-in-out infinite;
+    }
+
+    .property-icon:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+    .property-icon:nth-child(2) { top: 25%; right: 15%; animation-delay: 1s; }
+    .property-icon:nth-child(3) { top: 45%; left: 20%; animation-delay: 2s; }
+    .property-icon:nth-child(4) { top: 35%; right: 25%; animation-delay: 3s; }
+    .property-icon:nth-child(5) { top: 55%; left: 70%; animation-delay: 4s; }
+
+    @keyframes floatIcon {
+      0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.4; }
+      50% { transform: translateY(-20px) rotate(10deg); opacity: 0.8; }
+    }
+
+    /* Animated Progress House */
+    .progress-house {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .house-container {
+      position: relative;
+      width: 120px;
+      height: 120px;
+      margin-bottom: 2rem;
+    }
+
+    /* House Base */
+    .house-base {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 60px;
+      background: linear-gradient(135deg, rgba(78, 205, 196, 0.8), rgba(78, 205, 196, 0.6));
+      border-radius: 4px;
+      animation: houseAppear 1s ease-out 0.5s forwards;
+      opacity: 0;
+    }
+
+    /* House Roof */
+    .house-roof {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 50px solid transparent;
+      border-right: 50px solid transparent;
+      border-bottom: 40px solid rgba(255, 107, 107, 0.8);
+      animation: roofAppear 1s ease-out 1s forwards;
+      opacity: 0;
+    }
+
+    /* House Door */
+    .house-door {
+      position: absolute;
+      bottom: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 30px;
+      background: rgba(255, 230, 109, 0.8);
+      border-radius: 2px;
+      animation: doorAppear 1s ease-out 1.5s forwards;
+      opacity: 0;
+    }
+
+    /* House Windows */
+    .house-window {
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      background: rgba(255, 230, 109, 0.6);
+      border-radius: 2px;
+      animation: windowAppear 1s ease-out forwards;
+      opacity: 0;
+    }
+
+    .house-window:nth-child(1) { bottom: 35px; left: 25px; animation-delay: 2s; }
+    .house-window:nth-child(2) { bottom: 35px; right: 25px; animation-delay: 2.2s; }
+
+    @keyframes houseAppear {
+      0% { opacity: 0; transform: translateX(-50%) scale(0.5); }
+      100% { opacity: 1; transform: translateX(-50%) scale(1); }
+    }
+
+    @keyframes roofAppear {
+      0% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+      100% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+
+    @keyframes doorAppear {
+      0% { opacity: 0; transform: translateX(-50%) scaleY(0); }
+      100% { opacity: 1; transform: translateX(-50%) scaleY(1); }
+    }
+
+    @keyframes windowAppear {
+      0% { opacity: 0; transform: scale(0); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Circular Progress Ring */
+    .progress-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-90deg);
+      width: 140px;
+      height: 140px;
+    }
+
+    .progress-ring-circle {
+      stroke: rgba(78, 205, 196, 0.8);
+      stroke-width: 4;
+      fill: transparent;
+      stroke-dasharray: 440;
+      stroke-dashoffset: 440;
+      transition: stroke-dashoffset 0.5s ease;
+      filter: drop-shadow(0 0 10px rgba(78, 205, 196, 0.5));
+    }
+
+    .progress-percentage {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #4ecdc4;
+      text-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
+    }
+
+    /* Loading Text */
+    .loading-text-container {
+      position: absolute;
+      top: calc(50% + 100px);
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      width: 90%;
+      max-width: 600px;
+      z-index: 10;
+    }
+
+    .loading-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 700;
+      color: #4ecdc4;
+      text-shadow: 0 0 20px rgba(78, 205, 196, 0.4);
+      margin-bottom: 1rem;
+      animation: titlePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes titlePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.05); opacity: 0.9; }
+    }
+
+    .loading-subtitle {
+      font-size: clamp(1rem, 2vw, 1.3rem);
+      color: rgba(78, 205, 196, 0.7);
+      animation: fadeInUp 1s ease-out 0.5s both;
+      margin-bottom: 1rem;
+    }
+
+    .loading-status {
+      font-size: clamp(0.9rem, 1.5vw, 1.1rem);
+      color: rgba(255, 230, 109, 0.8);
+      animation: fadeInUp 1s ease-out 1s both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Company Branding */
+    .company-branding {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      z-index: 10;
+      width: 90%;
+      max-width: 600px;
+    }
+
+    .company-name {
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      font-weight: 700;
+      color: #4ecdc4;
+      letter-spacing: 3px;
+      margin-bottom: 0.5rem;
+      animation: brandingGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes brandingGlow {
+      0%, 100% { text-shadow: 0 0 10px rgba(78, 205, 196, 0.5); }
+      50% { text-shadow: 0 0 25px rgba(78, 205, 196, 0.8); }
+    }
+
+    .company-tagline {
+      font-size: clamp(0.9rem, 2vw, 1.1rem);
+      color: rgba(78, 205, 196, 0.6);
+      letter-spacing: 1px;
+      animation: fadeInUp 1s ease-out 1.5s both;
+    }
+
+    /* Animated Particles */
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(78, 205, 196, 0.6);
+      border-radius: 50%;
+      animation: particleFloat 6s ease-in-out infinite;
+    }
+
+    .particle:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s; }
+    .particle:nth-child(2) { top: 30%; left: 85%; animation-delay: 1s; }
+    .particle:nth-child(3) { top: 60%; left: 10%; animation-delay: 2s; }
+    .particle:nth-child(4) { top: 70%; left: 90%; animation-delay: 3s; }
+    .particle:nth-child(5) { top: 40%; left: 50%; animation-delay: 4s; }
+
+    @keyframes particleFloat {
+      0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+      50% { transform: translateY(-30px) scale(1.2); opacity: 1; }
+    }
+
+    /* Corner Decorations */
+    .corner-decoration {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      border: 3px solid rgba(78, 205, 196, 0.3);
+      animation: cornerPulse 4s ease-in-out infinite;
+    }
+
+    .corner-tl { top: 30px; left: 30px; border-right: none; border-bottom: none; }
+    .corner-tr { top: 30px; right: 30px; border-left: none; border-bottom: none; }
+    .corner-bl { bottom: 30px; left: 30px; border-right: none; border-top: none; }
+    .corner-br { bottom: 30px; right: 30px; border-left: none; border-top: none; }
+
+    @keyframes cornerPulse {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 0.8; transform: scale(1.1); }
+    }
+
+    /* Main content styles */
+    .main-content {
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      position: relative;
+      z-index: 1;
+    }
+
+    .main-content.visible {
+      opacity: 1;
+    }
+
+    /* Reset and base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* OPTIMIZED BACKGROUND ANIMATIONS - REDUCED FOR PERFORMANCE */
+    .animated-gradient {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: linear-gradient(-45deg, #0a0a0a, #1a1a2e, #16213e, #0f3460);
+      background-size: 400% 400%;
+      animation: gradientShift 30s ease infinite;
+      will-change: background-position;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Simplified floating shapes - REDUCED COUNT */
+    .floating-shapes {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .floating-shape {
+      position: absolute;
+      opacity: 0.03;
+      animation: floatShape 40s infinite linear;
+      will-change: transform;
+    }
+
+    .shape-1 {
+      width: 200px;
+      height: 200px;
+      top: 10%;
+      left: 5%;
+      background: linear-gradient(45deg, #4ecdc4, transparent);
+      clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+      animation-delay: 0s;
+    }
+
+    .shape-2 {
+      width: 150px;
+      height: 150px;
+      top: 60%;
+      right: 10%;
+      background: linear-gradient(45deg, #ff6b6b, transparent);
+      clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+      animation-delay: 10s;
+    }
+
+    .shape-3 {
+      width: 180px;
+      height: 180px;
+      bottom: 20%;
+      left: 15%;
+      background: linear-gradient(45deg, #ffe66d, transparent);
+      clip-path: circle(50% at 50% 50%);
+      animation-delay: 20s;
+    }
+
+    @keyframes floatShape {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      25% { transform: translate(50px, -25px) rotate(90deg); }
+      50% { transform: translate(100px, 50px) rotate(180deg); }
+      75% { transform: translate(-50px, 75px) rotate(270deg); }
+    }
+
+    /* Remove heavy animations for performance */
+    .gradient-wave, .radial-pulse, .mesh-gradient, .grainy-effect, .bubble-background {
+      display: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      scroll-behavior: smooth;
+    }
+
+    /* Enhanced Animation Classes - OPTIMIZED */
+    .rotate-in {
+      animation: rotateIn 0.8s ease-out;
+      transform-origin: center;
+    }
+
+    @keyframes rotateIn {
+      from {
+        opacity: 0;
+        transform: rotate(-10deg) scale(0.9);
+      }
+      to {
+        opacity: 1;
+        transform: rotate(0) scale(1);
+      }
+    }
+
+    .rotate-hover {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .rotate-hover:hover {
+      transform: scale(1.02);
+    }
+
+    .slide-in-left {
+      animation: slideInLeft 0.8s ease-out;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .slide-in-right {
+      animation: slideInRight 0.8s ease-out;
+    }
+
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    .slide-in-up {
+      animation: slideInUp 0.8s ease-out;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .glassmorphism {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .pulse-glow {
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { 
+        box-shadow: 0 0 10px rgba(78, 205, 196, 0.3);
+      }
+      50% { 
+        box-shadow: 0 0 20px rgba(78, 205, 196, 0.5);
+      }
+    }
+
+    .blur-in {
+      animation: blurIn 0.6s ease-out;
+    }
+
+    @keyframes blurIn {
+      0% { filter: blur(10px); opacity: 0; }
+      100% { filter: blur(0); opacity: 1; }
+    }
+
+    /* Pulse animation for elements */
+    .pulse-element {
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    /* Header Styles */
+    .header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(10, 10, 10, 0.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 1rem 5%;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      animation: slideInDown 0.5s ease-out;
+    }
+
+    @keyframes slideInDown {
+      from {
+        transform: translateY(-100%);
+        opacity: 0;
+      }
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .header-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-container {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo {
+      height: 40px;
+      width: auto;
+      transition: transform 0.3s ease;
+      filter: brightness(1.2) contrast(1.1);
+    }
+
+    .logo:hover {
+      transform: scale(1.05);
+    }
+
+    .nav-menu {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-menu li {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-menu a {
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      position: relative;
+      padding: 0.5rem 0;
+    }
+
+    .nav-menu a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, #ff6b6b, #4ecdc4);
+      transition: width 0.3s ease;
+    }
+
+    .nav-menu a:hover::after {
+      width: 100%;
+    }
+
+    /* Dropdown Styles */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      cursor: pointer;
+    }
+
+    .dropdown-arrow {
+      font-size: 0.7rem;
+      transition: transform 0.3s ease;
+    }
+
+    .dropdown:hover .dropdown-arrow {
+      transform: rotate(180deg);
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      background: rgba(10, 10, 10, 0.98);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(78, 205, 196, 0.3);
+      border-radius: 8px;
+      padding: 0.5rem 0;
+      min-width: 180px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-10px);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      list-style: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .dropdown:hover .dropdown-menu {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .dropdown-menu li {
+      list-style: none;
+    }
+
+    .dropdown-menu a {
+      display: block;
+      padding: 0.7rem 1.2rem;
+      color: #ffffff;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .dropdown-menu a::after {
+      display: none;
+    }
+
+    .dropdown-menu a:hover {
+      background: rgba(78, 205, 196, 0.2);
+      color: #4ecdc4;
+      padding-left: 1.5rem;
+    }
+
+    .mobile-toggle {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: #ffffff !important;
+      cursor: pointer;
+      z-index: 1200;
+    }
+
+    /* Section Styles */
+    section {
+      width: 100%;
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 5rem 5%;
+      overflow: hidden;
+    }
+
+    .section-content {
+      max-width: 1400px;
+      width: 100%;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* Hero Section */
+    .hero-section {
+      background: linear-gradient(135deg, rgba(78, 205, 196, 0.1), rgba(255, 107, 107, 0.1));
+      position: relative;
+      overflow: hidden;
+      margin-top: 80px;
+    }
+
+    .hero-content {
+      text-align: center;
+      padding: 2rem 0;
+    }
+
+    .hero-logo {
+      height: 80px;
+      margin-bottom: 2rem;
+      animation: float 4s ease-in-out infinite;
+      filter: drop-shadow(0 5px 20px rgba(78, 205, 196, 0.3));
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 5vw, 4rem);
+      font-weight: 700;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #4ecdc4, #ff6b6b, #ffe66d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      color: #b0b0b0;
+      margin-bottom: 2rem;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* BUTTON FIXES - PROPER ALIGNMENT */
+    .btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 160px;
+      height: 54px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.7s ease;
+    }
+
+    .btn:hover::before {
+      left: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #4ecdc4, #44a5a5);
+      color: #ffffff;
+      border: none;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(78, 205, 196, 0.4);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #ffffff;
+      border: 2px solid #ff6b6b;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 107, 107, 0.1);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(255, 107, 107, 0.4);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-5px); }
+    }
+
+    /* Featured Properties Section */
+    .properties-section {
+      background: #0a0a0a;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #4ecdc4, #ff6b6b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #b0b0b0;
+      font-size: clamp(1rem, 1.5vw, 1.2rem);
+      margin-bottom: 3rem;
+    }
+
+    .properties-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .property-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .property-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(78, 205, 196, 0.2);
+      border-color: #4ecdc4;
+    }
+
+    .property-image-container {
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .property-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .property-card:hover .property-image {
+      transform: scale(1.05);
+    }
+
+    .property-badge {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: linear-gradient(135deg, #ff6b6b, #ff8e8e);
+      color: white;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .property-info {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .property-title {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: #ffffff;
+      width: 100%;
+    }
+
+    .property-location {
+      color: #4ecdc4;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .property-features {
+      display: flex;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .feature {
+      background: rgba(78, 205, 196, 0.1);
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      color: #4ecdc4;
+    }
+
+    .property-price {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffe66d;
+      margin-bottom: 1rem;
+      width: 100%;
+    }
+
+    /* Luxury Showcase Section */
+    .luxury-section {
+      background: linear-gradient(135deg, rgba(255, 107, 107, 0.05), rgba(78, 205, 196, 0.05));
+      position: relative;
+    }
+
+    .luxury-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .luxury-image-container {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    .luxury-image {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .luxury-image-container:hover .luxury-image {
+      transform: scale(1.05);
+    }
+
+    .luxury-text h2 {
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+      color: #4ecdc4;
+    }
+
+    .luxury-text p {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #b0b0b0;
+      margin-bottom: 1rem;
+    }
+
+    .luxury-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+
+    .luxury-feature-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .luxury-feature-icon {
+      font-size: 1.5rem;
+    }
+
+    .luxury-feature-text {
+      font-size: 1rem;
+      color: #b0b0b0;
+    }
+
+    /* Services Section */
+    .services-section {
+      background: linear-gradient(135deg, rgba(255, 230, 109, 0.05), rgba(78, 205, 196, 0.05));
+      position: relative;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .service-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(255, 230, 109, 0.2);
+      border-color: #ffe66d;
+    }
+
+    .service-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .service-title {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: #ffe66d;
+    }
+
+    .service-description {
+      color: #b0b0b0;
+      line-height: 1.6;
+    }
+
+    /* Lifestyle Sections */
+    .lifestyle-section {
+      background: linear-gradient(135deg, rgba(78, 205, 196, 0.05), rgba(255, 107, 107, 0.05));
+      position: relative;
+    }
+
+    .lifestyle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .lifestyle-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(78, 205, 196, 0.2);
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .lifestyle-image-container {
+      position: relative;
+      height: 250px;
+      overflow: hidden;
+    }
+
+    .lifestyle-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .lifestyle-card:hover .lifestyle-image {
+      transform: scale(1.05);
+    }
+
+    .lifestyle-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(78, 205, 196, 0.3);
+      border-color: #4ecdc4;
+    }
+
+    .lifestyle-content {
+      padding: 1.5rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .lifestyle-title {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      background: linear-gradient(135deg, #4ecdc4, #ff6b6b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .lifestyle-description {
+      color: #b0b0b0;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      font-size: 1rem;
+    }
+
+    .lifestyle-features {
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .lifestyle-feature {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      color: #4ecdc4;
+    }
+
+    .lifestyle-icon {
+      font-size: 1.2rem;
+    }
+
+    /* FIXED BUTTON ALIGNMENT */
+    .lifestyle-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem 1.8rem;
+      background: linear-gradient(135deg, #4ecdc4, #44a5a5);
+      color: white;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+      min-width: 200px;
+      height: 46px;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+      margin-top: auto;
+    }
+
+    .lifestyle-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+      transition: left 0.7s ease;
+    }
+
+    .lifestyle-btn:hover::before {
+      left: 100%;
+    }
+
+    .lifestyle-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(78, 205, 196, 0.4);
+    }
+
+    /* Features Section */
+    .features-section {
+      background: linear-gradient(135deg, rgba(255, 107, 107, 0.05), rgba(255, 230, 109, 0.05));
+      position: relative;
+    }
+
+    .features-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+    }
+
+    .feature-box {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 2rem;
+      text-align: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .feature-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+      transition: left 0.7s ease;
+    }
+
+    .feature-box:hover::before {
+      left: 100%;
+    }
+
+    .feature-box:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(255, 107, 107, 0.2);
+      border-color: #ff6b6b;
+    }
+
+    .feature-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      display: inline-block;
+    }
+
+    .feature-title {
+      font-size: 1.3rem;
+      margin-bottom: 1rem;
+      color: #ffe66d;
+    }
+
+    .feature-text {
+      color: #b0b0b0;
+      line-height: 1.6;
+    }
+
+    .testimonials-section {
+      background: #0a0a0a;
+      position: relative;
+    }
+
+    .testimonials-container {
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    .testimonial-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 15px;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .testimonial-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(255, 107, 107, 0.2);
+      border-color: #ff6b6b;
+    }
+
+    .testimonial-text {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      color: #b0b0b0;
+      margin-bottom: 1.5rem;
+      font-style: italic;
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .author-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #4ecdc4;
+    }
+
+    .author-info h4 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .author-info p {
+      color: #4ecdc4;
+      font-size: 0.9rem;
+    }
+
+    /* Gallery Section - SIMPLIFIED FOR PERFORMANCE */
+    .gallery-section {
+      background: #0a0a0a;
+      position: relative;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .gallery-item {
+      height: 300px;
+      border-radius: 15px;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .gallery-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .gallery-item:hover .gallery-image {
+      transform: scale(1.05);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      padding: 1rem;
+      background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+      color: white;
+    }
+
+    .gallery-overlay h3 {
+      font-size: 1.2rem;
+      margin-bottom: 0.3rem;
+      color: #ffffff;
+    }
+
+    .gallery-overlay p {
+      color: #4ecdc4;
+      font-size: 0.9rem;
+    }
+
+    /* Remove complex gallery animations for performance */
+    .gallery-cube, .gallery-flip-card, .gallery-carousel,
+    .gallery-3d-rotate, .gallery-hexagon, .gallery-multi-layer {
+      display: block;
+    }
+
+    .cube-container, .flip-inner, .carousel-track,
+    .rotate-container, .hexagon-container, .layer-container {
+      transform: none !important;
+      animation: none !important;
+    }
+
+    /* Footer */
+    .footer {
+      background: rgba(10, 10, 10, 0.95);
+      padding: 3rem 5% 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      width: 100%;
+      position: relative;
+    }
+
+    .footer-content {
+      max-width: 1400px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-section h3 {
+      color: #4ecdc4;
+      margin-bottom: 1.5rem;
+      font-size: 1.2rem;
+    }
+
+    .footer-section p, .footer-section a {
+      color: #b0b0b0;
+      text-decoration: none;
+      display: block;
+      margin-bottom: 0.8rem;
+      transition: color 0.3s ease;
+      line-height: 1.6;
+    }
+
+    .footer-section a:hover {
+      color: #4ecdc4;
+    }
+
+    .footer-logo {
+      height: 40px;
+      margin-bottom: 1rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 1rem;
+    }
+
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(78, 205, 196, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .social-icon:hover {
+      background: rgba(78, 205, 196, 0.2);
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      color: #b0b0b0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-map {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.1);
+      margin-top: 1rem;
+    }
+
+    .footer-map iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .footer-map-link {
+      display: block;
+      margin-top: 0.5rem;
+      color: #4ecdc4;
+      text-align: center;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      /* Loading screen mobile styles */
+      .loading-title {
+        font-size: 1.8rem;
+      }
+
+      .loading-subtitle {
+        font-size: 1rem;
+      }
+
+      .company-name {
+        font-size: 1.1rem;
+      }
+
+      .company-tagline {
+        font-size: 0.9rem;
+      }
+
+      .progress-container {
+        transform: translate(-50%, -50%) scale(0.8);
+      }
+
+      .orb {
+        width: 80px !important;
+        height: 80px !important;
+      }
+
+      .accent-corner {
+        width: 20px;
+        height: 20px;
+      }
+
+      /* Mobile navigation */
+      .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 80%;
+        height: 100vh;
+        background: rgba(10, 10, 10, 0.98);
+        flex-direction: column;
+        padding: 5rem 2rem;
+        transition: right 0.3s ease;
+        border-left: 1px solid rgba(255, 255, 255, 0.1);
+        z-index: 1100;
+        align-items: flex-start;
+        gap: 0;
+        overflow-y: auto;
+      }
+
+      .nav-menu li {
+        width: 100%;
+        display: block;
+      }
+
+      .nav-menu a {
+        display: block;
+        width: 100%;
+        padding: 1rem 0;
+        text-align: left;
+      }
+
+      .nav-menu.active {
+        right: 0;
+      }
+
+      .mobile-toggle {
+        display: block;
+      }
+
+      /* Mobile Dropdown Styles */
+      .dropdown {
+        width: 100%;
+      }
+
+      .dropdown-toggle {
+        width: 100%;
+        justify-content: space-between;
+        padding: 1rem 0;
+      }
+
+      .dropdown-menu {
+        position: static;
+        opacity: 0;
+        visibility: hidden;
+        max-height: 0;
+        overflow: hidden;
+        transform: none;
+        transition: all 0.3s ease;
+        background: rgba(78, 205, 196, 0.1);
+        border: none;
+        border-radius: 8px;
+        margin-top: 0.5rem;
+        margin-bottom: 0.5rem;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      .dropdown.active .dropdown-menu {
+        opacity: 1;
+        visibility: visible;
+        max-height: 200px;
+        padding: 0.5rem 0;
+      }
+
+      .dropdown-menu li {
+        width: 100%;
+      }
+
+      .dropdown-menu a {
+        padding: 0.8rem 1.5rem;
+        display: block;
+        width: 100%;
+      }
+
+      .dropdown.active .dropdown-arrow {
+        transform: rotate(180deg);
+      }
+
+      .hero-title {
+        font-size: 2rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1.1rem;
+      }
+
+      .hero-logo {
+        height: 60px;
+      }
+
+      .properties-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .property-card {
+        max-width: 100%;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .luxury-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .lifestyle-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .features-container {
+        grid-template-columns: 1fr;
+      }
+
+      /* BUTTON ALIGNMENT FIX FOR MOBILE */
+      .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+      }
+
+      .hero-buttons .btn,
+      .property-info .btn,
+      .lifestyle-btn,
+      .luxury-text .btn {
+        width: 100%;
+        max-width: 300px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      /* Center buttons in cards */
+      .property-info,
+      .lifestyle-content {
+        align-items: center;
+        text-align: center;
+      }
+
+      .property-features {
+        justify-content: center;
+      }
+
+      .lifestyle-features {
+        align-items: center;
+      }
+
+      .footer-content {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .footer-section {
+        align-items: center;
+      }
+
+      .footer-social {
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 1.8rem;
+      }
+
+      .hero-subtitle {
+        font-size: 1rem;
+      }
+
+      .section-title {
+        font-size: 1.6rem;
+      }
+
+      .loading-title {
+        font-size: 1.5rem;
+      }
+
+      .loading-subtitle {
+        font-size: 0.9rem;
+      }
+
+      .btn, .lifestyle-btn {
+        padding: 0.8rem 1.5rem;
+        min-width: 140px;
+        height: 46px;
+      }
+
+      .property-image-container {
+        height: 200px;
+      }
+
+      .lifestyle-image-container {
+        height: 200px;
+      }
+
+      .gallery-item {
+        height: 250px;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body>
+  <!-- Optimized Background Animations -->
+  <div class="animated-gradient"></div>
+  <div class="floating-shapes">
+    <div class="floating-shape shape-1"></div>
+    <div class="floating-shape shape-2"></div>
+    <div class="floating-shape shape-3"></div>
+  </div>
+
+  <!-- Beautiful Real Estate Loading Screen -->
+  <div class="loading-screen" id="loadingScreen">
+    <div class="loading-content">
+      <!-- Animated City Skyline -->
+      <div class="city-skyline">
+        <div class="building"></div>
+        <div class="building"></div>
+        <div class="building"></div>
+        <div class="building"></div>
+        <div class="building"></div>
+        <div class="building"></div>
+        <div class="building"></div>
+        <div class="building"></div>
+        <div class="building"></div>
+        <div class="building"></div>
+      </div>
+      
+      <!-- Floating Property Icons -->
+      <div class="property-icons">
+        <div class="property-icon">🏠</div>
+        <div class="property-icon">🏢</div>
+        <div class="property-icon">🏡</div>
+        <div class="property-icon">🏘️</div>
+        <div class="property-icon">🏰</div>
+      </div>
+      
+      <!-- Animated Progress House -->
+      <div class="progress-house">
+        <div class="house-container">
+          <!-- Circular Progress Ring -->
+          <svg class="progress-ring" width="140" height="140">
+            <circle cx="70" cy="70" r="65" stroke="rgba(78, 205, 196, 0.2)" stroke-width="3" fill="none" />
+            <circle id="progressCircle" class="progress-ring-circle" cx="70" cy="70" r="65" stroke="#4ecdc4" stroke-width="4" fill="none" stroke-linecap="round" />
+          </svg>
+          
+          <!-- Animated House -->
+          <div class="house-base"></div>
+          <div class="house-roof"></div>
+          <div class="house-door"></div>
+          <div class="house-window"></div>
+          <div class="house-window"></div>
+          
+          <!-- Progress Percentage -->
+          <div id="percentText" class="progress-percentage">0%</div>
+        </div>
+      </div>
+      
+      <!-- Loading Text -->
+      <div class="loading-text-container">
+        <h1 id="loadingText" class="loading-title">FINDING YOUR PERFECT HOME</h1>
+       
+        
+      </div>
+      
+      <!-- Company Branding -->
+      <div class="company-branding">
+        <div id="companyName" class="company-name">MODERN REAL ESTATE</div>
+        <div id="tagline" class="company-tagline">Luxury Living Redefined</div>
+      </div>
+      
+      <!-- Animated Particles -->
+      <div class="particles">
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+        <div class="particle"></div>
+      </div>
+      
+      <!-- Corner Decorations -->
+      <div class="corner-decoration corner-tl"></div>
+      <div class="corner-decoration corner-tr"></div>
+      <div class="corner-decoration corner-bl"></div>
+      <div class="corner-decoration corner-br"></div>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content" id="mainContent">
+    <!-- Header -->
+    <header class="header glassmorphism">
+      <div class="header-content">
+        <div class="logo-container">
+          <a href="index.html" class="rotate-hover"><img src="images/logo.webp" alt="Real Estate Logo" class="logo" onerror="this.onerror=null;this.src='https://via.placeholder.com/150x50/4ecdc4/ffffff?text=Logo';"></a>
+        </div>
+        <nav>
+          <ul class="nav-menu" id="navMenu">
+            <li class="dropdown">
+              <a href="index.html" class="dropdown-toggle">Home<span class="dropdown-arrow">▼</span></a>
+              <ul class="dropdown-menu glassmorphism">
+                <li><a href="home2.html">Home page2</a></li>
+              </ul>
+            </li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="login.html">Login</a></li>
+          </ul>
+        </nav>
+        <button class="mobile-toggle pulse-element" id="mobileToggle">☰</button>
+      </div>
+    </header>
+
+    <!-- Section 1: Hero -->
+    <section class="hero-section">
+      <div class="section-content">
+        <div class="hero-content">
+          <h1 class="hero-title" id="heroTitle">Find Your Dream Property</h1>
+          <p class="hero-subtitle" id="heroSubtitle">Luxury Real Estate at Your Fingertips</p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary rotate-hover" id="ctaButton">Explore Properties</button>
+            <a href="404-1.html" class="btn btn-secondary rotate-hover">Learn More</a>
+            <a href="404-1.html" class="btn btn-secondary rotate-hover">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Featured Properties -->
+    <section class="properties-section">
+      <div class="section-content">
+        <h2 class="section-title slide-in-left">Featured Properties</h2>
+        <p class="section-subtitle slide-in-right">Discover our handpicked selection of premium real estate</p>
+        <div class="properties-grid">
+          <div class="property-card rotate-hover">
+            <div class="property-image-container">
+              <img src="images/12.webp" alt="Modern Villa" class="property-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1613490493576-7fde63acd811?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+              <div class="property-badge">Featured</div>
+            </div>
+            <div class="property-info">
+              <h3 class="property-title">Modern Villa</h3>
+              <p class="property-location">📍 Beverly Hills, CA</p>
+              <div class="property-features">
+                <span class="feature">5 Beds</span>
+                <span class="feature">4 Baths</span>
+                <span class="feature">4,500 sqft</span>
+              </div>
+              <div class="property-price">$4,250,000</div>
+              <a href="404-1.html" class="btn btn-primary">View Details</a>
+            </div>
+          </div>
+          
+          <div class="property-card rotate-hover">
+            <div class="property-image-container">
+              <img src="images/13.webp" alt="Luxury Penthouse" class="property-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1512917774080-9991f1c4c750?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+              <div class="property-badge">New Listing</div>
+            </div>
+            <div class="property-info">
+              <h3 class="property-title">Luxury Penthouse</h3>
+              <p class="property-location">📍 Manhattan, NY</p>
+              <div class="property-features">
+                <span class="feature">3 Beds</span>
+                <span class="feature">3 Baths</span>
+                <span class="feature">3,200 sqft</span>
+              </div>
+              <div class="property-price">$5,800,000</div>
+              <a href="404-1.html" class="btn btn-primary">View Details</a>
+            </div>
+          </div>
+          
+          <div class="property-card rotate-hover">
+            <div class="property-image-container">
+              <img src="images/15.webp" alt="Seaside Estate" class="property-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1570129477492-45c003edd2be?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+              <div class="property-badge">Hot Deal</div>
+            </div>
+            <div class="property-info">
+              <h3 class="property-title">Seaside Estate</h3>
+              <p class="property-location">📍 Malibu, CA</p>
+              <div class="property-features">
+                <span class="feature">6 Beds</span>
+                <span class="feature">5 Baths</span>
+                <span class="feature">5,800 sqft</span>
+              </div>
+              <div class="property-price">$7,500,000</div>
+              <a href="404-1.html" class="btn btn-primary">View Details</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Luxury Showcase -->
+    <section class="luxury-section">
+      <div class="section-content">
+        <div class="luxury-grid">
+          <div class="luxury-image-container rotate-hover">
+            <img src="images/4.webp" alt="Luxury Property" class="luxury-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1613977257363-707ba9348227?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+          </div>
+          <div class="luxury-text">
+            <h2>Experience Unparalleled Luxury</h2>
+            <p>Step into a world where elegance meets innovation. Our curated collection of luxury properties represents the pinnacle of sophisticated living.</p>
+            <p>From breathtaking architectural designs to prime locations, each property is meticulously selected to exceed the expectations of the most discerning clients.</p>
+            <div class="luxury-features">
+              <div class="luxury-feature-item">
+                <span class="luxury-feature-icon">🏆</span>
+                <span class="luxury-feature-text">Award-Winning Designs</span>
+              </div>
+              <div class="luxury-feature-item">
+                <span class="luxury-feature-icon">🌟</span>
+                <span class="luxury-feature-text">Prime Locations</span>
+              </div>
+              <div class="luxury-feature-item">
+                <span class="luxury-feature-icon">🔒</span>
+                <span class="luxury-feature-text">Maximum Security</span>
+              </div>
+              <div class="luxury-feature-item">
+                <span class="luxury-feature-icon">💎</span>
+                <span class="luxury-feature-text">Premium Amenities</span>
+              </div>
+            </div>
+            <a href="404-1.html" class="btn btn-primary rotate-hover" style="margin-top: 2rem;">Schedule a Tour</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Services -->
+    <section class="services-section">
+      <div class="section-content">
+        <h2 class="section-title slide-in-left">Our Premium Services</h2>
+        <p class="section-subtitle slide-in-right">Comprehensive real estate solutions tailored to your needs</p>
+        <div class="services-grid">
+          <div class="service-card rotate-hover">
+            <div class="service-icon">🏠</div>
+            <h3 class="service-title">Property Valuation</h3>
+            <p class="service-description">Get accurate market valuations for your property with our advanced analytics and market expertise.</p>
+          </div>
+          <div class="service-card rotate-hover">
+            <div class="service-icon">💰</div>
+            <h3 class="service-title">Investment Consulting</h3>
+            <p class="service-description">Strategic advice for real estate investors looking to maximize returns and build wealth.</p>
+          </div>
+          <div class="service-card rotate-hover">
+            <div class="service-icon">📝</div>
+            <h3 class="service-title">Legal Assistance</h3>
+            <p class="service-description">Expert legal guidance through every step of your property transaction process.</p>
+          </div>
+          <div class="service-card rotate-hover">
+            <div class="service-icon">🔑</div>
+            <h3 class="service-title">Property Management</h3>
+            <p class="service-description">Comprehensive management services for rental properties and investment portfolios.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: Discover Homes That Match Your Lifestyle -->
+    <section class="lifestyle-section">
+      <div class="section-content">
+        <h2 class="section-title slide-in-left">Discover Homes That Match Your Lifestyle</h2>
+        <p class="section-subtitle slide-in-right">Find properties designed around how you live, work, and play</p>
+        <div class="lifestyle-grid">
+          <div class="lifestyle-card rotate-hover" id="lifestyle-card-1">
+            <div class="lifestyle-image-container">
+              <img src="images/14.webp" alt="Lifestyle Home" class="lifestyle-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+            </div>
+            <div class="lifestyle-content">
+              <h3 class="lifestyle-title">Urban Living Perfected</h3>
+              <p class="lifestyle-description">Experience city life redefined with smart homes located in prime urban centers, featuring cutting-edge technology.</p>
+              <div class="lifestyle-features">
+                <div class="lifestyle-feature"><span class="lifestyle-icon">📍</span> Prime City Center Locations</div>
+                <div class="lifestyle-feature"><span class="lifestyle-icon">📱</span> Smart Home Integration</div>
+                <div class="lifestyle-feature"><span class="lifestyle-icon">🚇</span> Walk-to-Transit Score 95+</div>
+              </div>
+              <button class="lifestyle-btn">Explore Urban Properties</button>
+            </div>
+          </div>
+          
+          <div class="lifestyle-card rotate-hover" id="lifestyle-card-2">
+            <div class="lifestyle-image-container">
+              <img src="images/11.webp" alt="Smart Living" class="lifestyle-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+            </div>
+            <div class="lifestyle-content">
+              <h3 class="lifestyle-title">Smart Living Starts Here</h3>
+              <p class="lifestyle-description">Future-ready homes equipped with AI-powered systems for energy efficiency, security, and comfort technology.</p>
+              <div class="lifestyle-features">
+                <div class="lifestyle-feature"><span class="lifestyle-icon">🤖</span> AI-Powered Home Automation</div>
+                <div class="lifestyle-feature"><span class="lifestyle-icon">⚡</span> Energy Efficiency Certified</div>
+                <div class="lifestyle-feature"><span class="lifestyle-icon">🔒</span> Advanced Security Systems</div>
+              </div>
+              <button class="lifestyle-btn">Discover Smart Homes</button>
+            </div>
+          </div>
+          
+          <div class="lifestyle-card rotate-hover" id="lifestyle-card-3">
+            <div class="lifestyle-image-container">
+              <img src="images/13.webp" alt="Real Estate Simplified" class="lifestyle-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600585154340-043788447eb1?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+            </div>
+            <div class="lifestyle-content">
+              <h3 class="lifestyle-title">Real Estate Made Simple</h3>
+              <p class="lifestyle-description">Streamlined processes, transparent pricing, and expert guidance make buying or selling your property seamless.</p>
+              <div class="lifestyle-features">
+                <div class="lifestyle-feature"><span class="lifestyle-icon">📊</span> Transparent Pricing Models</div>
+                <div class="lifestyle-feature"><span class="lifestyle-icon">⚡</span> 24/7 Virtual Tours Available</div>
+                <div class="lifestyle-feature"><span class="lifestyle-icon">🤝</span> Dedicated Personal Advisor</div>
+              </div>
+              <button class="lifestyle-btn">Start Your Journey</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NEW SECTION: Animated Features -->
+    <section class="features-section">
+      <div class="section-content">
+        <h2 class="section-title slide-in-left">Why Choose Our Properties</h2>
+        <p class="section-subtitle slide-in-right">Innovative features that transform how you experience real estate</p>
+        <div class="features-container">
+          <div class="feature-box rotate-hover" id="feature-box-1">
+            <div class="feature-icon">🏡</div>
+            <h3 class="feature-title">Sustainable Design</h3>
+            <p class="feature-text">Eco-friendly materials, solar integration, and water conservation systems that reduce environmental impact.</p>
+          </div>
+          <div class="feature-box rotate-hover" id="feature-box-2">
+            <div class="feature-icon">📈</div>
+            <h3 class="feature-title">Investment Growth</h3>
+            <p class="feature-text">Properties in high-growth areas with proven appreciation rates and rental income potential.</p>
+          </div>
+          <div class="feature-box rotate-hover" id="feature-box-3">
+            <div class="feature-icon">👨‍👩‍👧‍👦</div>
+            <h3 class="feature-title">Community Focused</h3>
+            <p class="feature-text">Access to exclusive amenities, community spaces, and neighborhood events that enhance quality of life.</p>
+          </div>
+          <div class="feature-box rotate-hover" id="feature-box-4">
+            <div class="feature-icon">🔮</div>
+            <h3 class="feature-title">Future-Ready</h3>
+            <p class="feature-text">Homes equipped with infrastructure for emerging technologies like electric vehicle charging and 5G connectivity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5: Testimonials -->
+    <section class="testimonials-section">
+      <div class="section-content">
+        <h2 class="section-title slide-in-left">Client Testimonials</h2>
+        <p class="section-subtitle slide-in-right">What our clients say about their experience with us</p>
+        <div class="testimonials-container">
+          <div class="testimonial-card rotate-hover">
+            <p class="testimonial-text">"Working with Luxury Real Estate was a game-changer for us. They found our dream home in just two weeks and negotiated an amazing price. Their attention to detail and professionalism is unmatched."</p>
+            <div class="testimonial-author">
+              <img src="images/leader3.webp" alt="Client" class="author-avatar" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80';">
+              <div class="author-info">
+                <h4>Sarah Johnson</h4>
+                <p>Homeowner, Beverly Hills</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="testimonial-card rotate-hover">
+            <p class="testimonial-text">"As an investor, I've worked with many real estate agencies, but none compare to the expertise and market knowledge of this team. They've helped me build a portfolio that generates consistent returns."</p>
+            <div class="testimonial-author">
+              <img src="images/client2.webp" alt="Client" class="author-avatar" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80';">
+              <div class="author-info">
+                <h4>Michael Chen</h4>
+                <p>Real Estate Investor</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="testimonial-card rotate-hover">
+            <p class="testimonial-text">"The entire process was seamless from start to finish. The team understood exactly what we were looking for and found properties that matched our criteria perfectly. Highly recommended!"</p>
+            <div class="testimonial-author">
+              <img src="images/md.webp" alt="Client" class="author-avatar" onerror="this.onerror=null;this.src='https://images.unsplash.com/phone-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80';">
+              <div class="author-info">
+                <h4>Emily Rodriguez</h4>
+                <p>First-Time Homebuyer</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6: Property Gallery -->
+    <section class="gallery-section">
+      <div class="section-content">
+        <h2 class="section-title slide-in-left">Property Gallery</h2>
+        <p class="section-subtitle slide-in-right">Immerse yourself in stunning visuals of our exceptional properties</p>
+        <div class="gallery-grid">
+          <div class="gallery-item rotate-hover">
+            <img src="images/12.webp" alt="Contemporary Living" class="gallery-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+            <div class="gallery-overlay">
+              <h3>Contemporary Living</h3>
+              <p>Modern Architecture</p>
+            </div>
+          </div>
+
+          <div class="gallery-item rotate-hover">
+            <img src="images/16.webp" alt="Elegant Interiors" class="gallery-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1616594039964-ae9021a400a0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+            <div class="gallery-overlay">
+              <h3>Elegant Interiors</h3>
+              <p>Luxury Finishes</p>
+            </div>
+          </div>
+
+          <div class="gallery-item rotate-hover">
+            <img src="images/11.webp" alt="Outdoor Paradise" class="gallery-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+            <div class="gallery-overlay">
+              <h3>Outdoor Paradise</h3>
+              <p>Landscaped Gardens</p>
+            </div>
+          </div>
+
+          <div class="gallery-item rotate-hover">
+            <img src="images/15.webp" alt="Ocean Views" class="gallery-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+            <div class="gallery-overlay">
+              <h3>Ocean Views</h3>
+              <p>Waterfront Properties</p>
+            </div>
+          </div>
+
+          <div class="gallery-item rotate-hover">
+            <img src="images/17.webp" alt="City Skyline" class="gallery-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1513584684374-8bab748fbf90?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+            <div class="gallery-overlay">
+              <h3>City Skyline</h3>
+              <p>Urban Living</p>
+            </div>
+          </div>
+
+          <div class="gallery-item rotate-hover">
+            <img src="images/13.webp" alt="Smart Homes" class="gallery-image" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80';">
+            <div class="gallery-overlay">
+              <h3>Smart Homes</h3>
+              <p>Technology Integrated</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-content">
+        <div class="footer-section">
+          <a href="index.html" class="rotate-hover"><img src="images/logo.webp" alt="Logo" class="footer-logo" onerror="this.onerror=null;this.src='https://via.placeholder.com/150x50/4ecdc4/ffffff?text=Logo';"></a>
+          <p>Your trusted partner in luxury real estate. We deliver excellence in every transaction and exceed expectations with personalized service.</p>
+          <div class="footer-social">
+            <a href="#" class="social-icon rotate-hover">F</a>
+            <a href="#" class="social-icon rotate-hover">I</a>
+            <a href="#" class="social-icon rotate-hover">T</a>
+            <a href="#" class="social-icon rotate-hover">E</a>
+          </div>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Quick Links</h3>
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="services.html">Services</a>
+          <a href="blog.html">Blog</a>
+          <a href="dashboard.html">Dashboard</a>
+          <a href="login.html">Login</a>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Properties</h3>
+          <a href="404-1.html">Residential</a>
+          <a href="404-1.html">Commercial</a>
+          <a href="404-1.html">Luxury Estates</a>
+          <a href="404-1.html">Rentals</a>
+          <a href="404-1.html">Investment</a>
+          <a href="404-1.html">Vacation Homes</a>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Contact Us</h3>
+          <p>📧 info@modernrealestate.com</p>
+          <p>📱 +1 (555) 123-4567</p>
+          <p>📍 123 Luxury Avenue<br>Beverly Hills, CA 90210</p>
+          <p>🕒 Mon-Fri: 9AM - 6PM<br>Sat-Sun: 10AM - 4PM</p>
+        </div>
+        
+        <div class="footer-section">
+          <h3>Location</h3>
+          <div class="footer-map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3304.453264750836!2d-118.3996840847843!3d34.07325898059858!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bc04d6d147ab%3A0xd6c7c379fd081ed1!2sBeverly%20Hills%2C%20CA%2090210!5e0!3m2!1sen!2sus!4v1648682345678!5m2!1sen!2sus" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <a class="footer-map-link" href="https://maps.app.goo.gl/Vf1UaSUQKnCSSc9b7" target="_blank" rel="noopener">Open in Google Maps</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p id="footerCopyright">© 2024 Modern Real Estate. All rights reserved. | <a href="#" style="color: #4ecdc4;">Privacy Policy</a> | <a href="#" style="color: #4ecdc4;">Terms of Service</a></p>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Loading Screen Functionality - OPTIMIZED
+    document.addEventListener('DOMContentLoaded', () => {
+      const loadingScreen = document.getElementById('loadingScreen');
+      const mainContent = document.getElementById('mainContent');
+      const progressCircle = document.getElementById('progressCircle');
+      const percentText = document.getElementById('percentText');
+      const statusText = document.getElementById('statusText');
+      
+      // Simulate loading progress
+      let progress = 0;
+      const radius = 65; // Updated to match new design
+      const circumference = 2 * Math.PI * radius;
+      
+      const statusMessages = [
+        "Searching premium properties...",
+        "Analyzing market trends...",
+        "Preparing virtual tours...",
+        "Curating luxury listings...",
+        "Loading neighborhood insights...",
+        "Finalizing your experience...",
+        "Welcome to luxury living!"
+      ];
+      
+      // Detect mobile device for performance optimization
+      const isMobile = window.innerWidth <= 768 || /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+      
+      // Check if this is a repeat visit (cache optimization)
+      const isRepeatVisit = localStorage.getItem('siteVisited') === 'true';
+      
+      // Set loading duration - 4-5 seconds as requested
+      const maxDuration = isRepeatVisit ? 4000 : 5000; // 4s repeat visits, 5s first time
+      
+      // Mark this visit for future cache optimization
+      localStorage.setItem('siteVisited', 'true');
+      
+      // Safety timeout to force loading completion
+      const safetyTimeout = setTimeout(() => {
+        if (progress < 100) {
+          progress = 100;
+          clearInterval(progressInterval);
+          
+          // Update final progress display
+          const offset = circumference - (progress / 100) * circumference;
+          progressCircle.style.strokeDashoffset = offset;
+          percentText.textContent = '100%';
+          statusText.textContent = "Ready to explore!";
+          
+          // Hide loading screen with proper timing
+          setTimeout(() => {
+            loadingScreen.classList.add('hidden');
+            mainContent.classList.add('visible');
+            initializeMainContent();
+          }, 500); // Proper 500ms delay after completion
+        }
+      }, maxDuration);
+
+      const progressInterval = setInterval(() => {
+        // Slower progress for 4-5 second duration
+        const increment = isRepeatVisit ? 3 : 2.5;
+        progress += Math.random() * 2 + increment;
+        if (progress > 100) progress = 100;
+        
+        // Update circular progress
+        const offset = circumference - (progress / 100) * circumference;
+        progressCircle.style.strokeDashoffset = offset;
+        
+        // Update percentage text
+        percentText.textContent = Math.round(progress) + '%';
+        
+        // Update status message
+        const statusIndex = Math.floor((progress / 100) * statusMessages.length);
+        if (statusIndex < statusMessages.length) {
+          statusText.textContent = statusMessages[statusIndex];
+        }
+        
+        if (progress >= 100) {
+          clearInterval(progressInterval);
+          clearTimeout(safetyTimeout);
+          
+          // Hide loading screen and show main content with proper timing
+          setTimeout(() => {
+            loadingScreen.classList.add('hidden');
+            mainContent.classList.add('visible');
+            
+            // Initialize main content animations
+            initializeMainContent();
+          }, 500); // Proper 500ms delay after reaching 100%
+        }
+      }, isRepeatVisit ? 150 : 200); // Slower updates for proper 4-5s timing
+    });
+
+    // Main content initialization - OPTIMIZED
+    function initializeMainContent() {
+      const mobileToggle = document.getElementById('mobileToggle');
+      const navMenu = document.getElementById('navMenu');
+
+      mobileToggle.addEventListener('click', () => {
+        navMenu.classList.toggle('active');
+        mobileToggle.textContent = navMenu.classList.contains('active') ? '✕' : '☰';
+      });
+
+      // Dropdown toggle for mobile
+      document.querySelectorAll('.dropdown-toggle').forEach(toggle => {
+        toggle.addEventListener('click', (e) => {
+          if (window.innerWidth <= 768) {
+            e.preventDefault();
+            const dropdown = toggle.closest('.dropdown');
+            dropdown.classList.toggle('active');
+          }
+        });
+      });
+
+      // Close mobile menu when clicking a non-dropdown link
+      document.querySelectorAll('.nav-menu a:not(.dropdown-toggle)').forEach(link => {
+        link.addEventListener('click', () => {
+          navMenu.classList.remove('active');
+          mobileToggle.textContent = '☰';
+        });
+      });
+
+      // Redirect buttons to 404 page
+      document.querySelectorAll('.btn:not(.dropdown-toggle), button.btn, .lifestyle-btn').forEach(btn => {
+        if (!btn.hasAttribute('href')) {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.href = '404-1.html';
+          });
+        }
+      });
+
+      // Redirect social media links only
+      document.querySelectorAll('.social-icon, .footer-social a').forEach(link => {
+        link.addEventListener('click', (e) => {
+          e.preventDefault();
+          window.location.href = '404-1.html';
+        });
+      });
+
+      // Animation for lifestyle cards and feature boxes
+      function animateOnScroll() {
+        const lifestyleCards = document.querySelectorAll('.lifestyle-card');
+        const featureBoxes = document.querySelectorAll('.feature-box');
+        
+        lifestyleCards.forEach(card => {
+          const cardPosition = card.getBoundingClientRect().top;
+          const screenPosition = window.innerHeight / 1.3;
+          
+          if (cardPosition < screenPosition) {
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+          }
+        });
+        
+        featureBoxes.forEach(box => {
+          const boxPosition = box.getBoundingClientRect().top;
+          const screenPosition = window.innerHeight / 1.2;
+          
+          if (boxPosition < screenPosition) {
+            box.style.opacity = '1';
+            box.style.transform = 'scale(1)';
+          }
+        });
+      }
+
+      // Run animation on scroll
+      window.addEventListener('scroll', animateOnScroll);
+      
+      // Run once on page load
+      setTimeout(animateOnScroll, 100);
+
+      // Add rotate-hover class to all interactive elements
+      document.querySelectorAll('.property-card, .service-card, .feature-box, .testimonial-card, .gallery-item').forEach(el => {
+        el.classList.add('rotate-hover');
+      });
+    }
+
+    // Element SDK Configuration
+    const defaultConfig = {
+      hero_title: "Find Your Dream Property",
+      hero_subtitle: "Luxury Real Estate at Your Fingertips",
+      cta_button_text: "Explore Properties",
+      footer_copyright: "© 2024 Modern Real Estate. All rights reserved. | Privacy Policy | Terms of Service",
+      background_color: "#0a0a0a",
+      primary_color: "#4ecdc4",
+      secondary_color: "#ff6b6b",
+      text_color: "#ffffff",
+      accent_color: "#ffe66d",
+      font_family: "Segoe UI",
+      font_size: 16,
+      loading_text: "FINDING YOUR PERFECT HOME",
+      tagline: "Luxury Living Redefined"
+    };
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      const baseFontStack = 'Tahoma, Geneva, Verdana, sans-serif';
+
+      document.body.style.fontFamily = `${customFont}, ${baseFontStack}`;
+      document.body.style.fontSize = `${baseSize}px`;
+      document.body.style.background = config.background_color || defaultConfig.background_color;
+      document.body.style.color = config.text_color || defaultConfig.text_color;
+
+      // Update loading screen elements
+      const loadingText = document.getElementById('loadingText');
+      const companyName = document.getElementById('companyName');
+      const tagline = document.getElementById('tagline');
+      
+      if (loadingText) loadingText.textContent = config.loading_text || defaultConfig.loading_text;
+      if (companyName) companyName.textContent = config.company_name || defaultConfig.company_name;
+      if (tagline) tagline.textContent = config.tagline || defaultConfig.tagline;
+
+      // Update main content elements
+      const heroTitle = document.getElementById('heroTitle');
+      if (heroTitle) {
+        heroTitle.textContent = config.hero_title || defaultConfig.hero_title;
+      }
+
+      const heroSubtitle = document.getElementById('heroSubtitle');
+      if (heroSubtitle) {
+        heroSubtitle.textContent = config.hero_subtitle || defaultConfig.hero_subtitle;
+      }
+
+      const ctaButton = document.getElementById('ctaButton');
+      if (ctaButton) {
+        ctaButton.textContent = config.cta_button_text || defaultConfig.cta_button_text;
+      }
+
+      const footerCopyright = document.getElementById('footerCopyright');
+      if (footerCopyright) {
+        footerCopyright.textContent = config.footer_copyright || defaultConfig.footer_copyright;
+      }
+
+      // Update colors
+      if (config.primary_color) {
+        const primaryElements = document.querySelectorAll('.loading-title, .company-name, #percentText, .feature, .property-location, .lifestyle-btn, .btn-primary');
+        primaryElements.forEach(el => {
+          el.style.color = config.primary_color;
+        });
+        
+        // Update progress circle
+        const progressCircle = document.getElementById('progressCircle');
+        if (progressCircle) {
+          progressCircle.style.stroke = config.primary_color;
+        }
+      }
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              config.primary_color = value;
+              window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_color || defaultConfig.secondary_color,
+            set: (value) => {
+              config.secondary_color = value;
+              window.elementSdk.setConfig({ secondary_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => {
+              config.accent_color = value;
+              window.elementSdk.setConfig({ accent_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ["hero_title", config.hero_title || defaultConfig.hero_title],
+        ["hero_subtitle", config.hero_subtitle || defaultConfig.hero_subtitle],
+        ["cta_button_text", config.cta_button_text || defaultConfig.cta_button_text],
+        ["footer_copyright", config.footer_copyright || defaultConfig.footer_copyright],
+        ["loading_text", config.loading_text || defaultConfig.loading_text],
+        ["company_name", config.company_name || defaultConfig.company_name],
+        ["tagline", config.tagline || defaultConfig.tagline]
+      ]);
+    }
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+  </script>
+ </body>
+</html>
